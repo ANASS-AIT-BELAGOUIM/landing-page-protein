@@ -20,7 +20,31 @@ function save() {
   } catch {}
   $("#count").textContent = Object.values(basket).reduce((a, b) => a + b, 0);
 }
-function change(i, n) {
+function flyToCart(i, source) {
+  const bag = $(".bag"), p = products.find(p => p.id === i);
+  if (!bag || !p) return;
+  const pulse = () => {
+    bag.getAnimations().filter(a => a.id === "cartPulse").forEach(a => a.cancel());
+    const a = bag.animate([{transform:"scale(1)"},{transform:"scale(1.13)"},{transform:"scale(1)"}], {duration:460,easing:"cubic-bezier(.2,.9,.3,1)"}); a.id = "cartPulse";
+  };
+  if (reduced || !source || !Element.prototype.animate) return;
+  const photo = source.closest('.card,.detail')?.querySelector('.photo');
+  const r = (photo || source).getBoundingClientRect(), b = bag.getBoundingClientRect();
+  const size = Math.min(112, Math.max(54, Math.min(r.width,r.height) * .62));
+  const x = r.left + r.width/2-size/2, y = r.top+r.height/2-size/2;
+  const dx = b.left+b.width/2-size/2-x, dy = b.top+b.height/2-size/2-y;
+  const fly = document.createElement('div'); fly.className='cartFlight'; fly.setAttribute('aria-hidden','true');
+  Object.assign(fly.style,{left:x+'px',top:y+'px',width:size+'px',height:size+'px'});
+  const img = new Image(); img.src=p.image; img.alt=''; fly.append(img); document.body.append(fly);
+  source.animate([{transform:'scale(1)'},{transform:'scale(.88)'},{transform:'scale(1)'}],{duration:230});
+  const motion = fly.animate([
+    {transform:'translate3d(0,0,0) scale(1)',opacity:1,offset:0},
+    {transform:`translate3d(${dx*.28}px,${dy*.28-45}px,0) scale(.88) rotate(-9deg)`,opacity:1,offset:.38},
+    {transform:`translate3d(${dx}px,${dy}px,0) scale(.14) rotate(12deg)`,opacity:0,offset:1}
+  ], {duration:720,easing:'cubic-bezier(.22,.7,.22,1)',fill:'forwards'});
+  motion.onfinish=()=>{fly.remove();pulse();}; motion.oncancel=()=>fly.remove();
+}
+function change(i, n, source) {
   basket[i] = (basket[i] || 0) + n;
   if (basket[i] <= 0) delete basket[i];
   save();
@@ -28,6 +52,7 @@ function change(i, n) {
     cart();
     return;
   }
+  if (n > 0) flyToCart(i, source);
   $("aside").innerHTML =
     'Produit ajouté · <a href="#cart">Voir le panier ↗</a>';
   $("aside").style.visibility = "visible";
@@ -52,7 +77,7 @@ function card(p) {
     p.name +
     '" onclick="change(' +
     p.id +
-    ',1)">+</button></div></article>'
+    ',1,this)">+</button></div></article>'
   );
 }
 function home() {
@@ -395,7 +420,7 @@ function detail(p) {
     money(p.price) +
     '</p><button class="cta buy" onclick="change(' +
     p.id +
-    ',1)">Ajouter au panier　＋</button><a class="back" href="#cart">Voir mon panier ↗</a></div></div></section>';
+    ',1,this)">Ajouter au panier　＋</button><a class="back" href="#cart">Voir mon panier ↗</a></div></div></section>';
 }
 function cart() {
   let items = products.filter((p) => basket[p.id]),

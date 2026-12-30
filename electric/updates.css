@@ -1,9 +1,19 @@
-/* Responsive shop controls */
+/* TR Electric: mobile shop controls + cart feedback */
 .tools{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin:32px 0}
 .categoryTabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
 .categoryTabs button{border:1px solid #aab2c1;white-space:nowrap;min-height:44px;flex:0 0 auto;padding:10px 16px;border-radius:0;transition:background .2s,color .2s}
 .shopControls{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,230px);gap:12px;width:100%}
 .shopControls input,.shopControls select{width:100%;min-width:0;min-height:44px;border:1px solid #aab2c1;background:#fff;padding:10px 12px;box-sizing:border-box;font-size:14px;color:#091021}
+.cartFlight{position:fixed;z-index:9999;pointer-events:none;will-change:transform,opacity;background:#ffffffec;border-radius:18px;box-shadow:0 12px 35px #08163540;padding:8px;display:grid;place-items:center;box-sizing:border-box}
+.cartFlight img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.bag{transform-origin:center;white-space:nowrap}.plus{flex:0 0 auto;min-width:44px;min-height:44px;touch-action:manipulation}
 .card,.card .row,.card .row>div{min-width:0}.card h3{overflow-wrap:anywhere}
-@media(max-width:700px){.tools{margin:24px 0 28px;gap:12px}.categoryTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.categoryTabs button{font-size:12px;min-width:0;min-height:44px;padding:8px 4px;white-space:normal;line-height:1.2;text-align:center}.shopControls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.shopControls input,.shopControls select{font-size:16px;padding:8px;min-width:0}.card .row{gap:6px;align-items:flex-start}.card h3{font-size:clamp(14px,4vw,20px);line-height:1.2}.plus{width:44px;height:44px}.frame{min-height:260px;height:52svh}}
+@media(max-width:700px){
+ .tools{margin:24px 0 28px;gap:12px}.categoryTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.categoryTabs button{font-size:12px;min-width:0;min-height:44px;padding:8px 4px;white-space:normal;line-height:1.2;text-align:center}
+ .shopControls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.shopControls input,.shopControls select{font-size:16px;padding:8px;min-width:0}
+ .card .row{gap:6px;align-items:flex-start}.card h3{font-size:clamp(14px,4vw,20px);line-height:1.2}.plus{width:44px;height:44px}.frame{min-height:260px;height:52svh}
+ aside{bottom:max(16px,env(safe-area-inset-bottom));right:12px;left:12px;max-width:none;padding:14px 16px;font-size:13px}
+}
 @media(max-width:360px){.shopControls{grid-template-columns:1fr}.categoryTabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.cartFlight{display:none}.categoryTabs button{transition:none}}
+
