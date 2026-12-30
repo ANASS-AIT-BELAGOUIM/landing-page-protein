@@ -310,11 +310,11 @@ function selection(animate) {
 }
 function shop(initial) {
   main.innerHTML =
-    '<section class="page"><span class="tag">TR Natural</span><h2>La <em>boutique.</em></h2><div class="tools">' +
+    '<section class="page"><span class="tag">TR Natural</span><h2>La <em>boutique.</em></h2><div class="tools"><div class="categoryTabs" role="group" aria-label="Catégories">' +
     ["Tous", ...new Set(products.map((p) => p.category))]
       .map((c) => "<button>" + c + "</button>")
       .join("") +
-    '<input type="search" placeholder="Rechercher…" aria-label="Rechercher"><select aria-label="Trier"><option>Par défaut</option><option>Prix croissant</option><option>Prix décroissant</option></select></div><div class="grid"></div></section>';
+     '</div><div class="shopControls"><input type="search" placeholder="Rechercher…" aria-label="Rechercher"><select aria-label="Trier"><option>Par défaut</option><option>Prix croissant</option><option>Prix décroissant</option></select></div></div><div class="grid"></div></section>';
   let category = initial || "Tous",
     buttons = document.querySelectorAll(".tools button");
   function filter() {
@@ -329,7 +329,7 @@ function shop(initial) {
     if (sort) items.sort((a, b) => (a.price - b.price) * (sort === 1 ? 1 : -1));
     $(".grid").innerHTML = items.map(card).join("") || "Aucun résultat.";
     buttons.forEach((b) =>
-      b.classList.toggle("on", b.textContent === category),
+      { b.classList.toggle("on", b.textContent === category); b.setAttribute("aria-pressed", String(b.textContent === category)); },
     );
     mountModels();
     if (!reduced)
