@@ -4,8 +4,8 @@
 .categoryTabs button{border:1px solid #aab2c1;white-space:nowrap;min-height:44px;flex:0 0 auto;padding:10px 16px;border-radius:0;transition:background .2s,color .2s}
 .shopControls{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,230px);gap:12px;width:100%}
 .shopControls input,.shopControls select{width:100%;min-width:0;min-height:44px;border:1px solid #aab2c1;background:#fff;padding:10px 12px;box-sizing:border-box;font-size:14px;color:#091021}
-.cartFlight{position:fixed;z-index:9999;pointer-events:none;will-change:transform,opacity;background:#ffffffec;border-radius:18px;box-shadow:0 12px 35px #08163540;padding:8px;display:grid;place-items:center;box-sizing:border-box}
-.cartFlight img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.cartFlight{position:fixed;z-index:9999;pointer-events:none;will-change:transform,opacity;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;display:grid;place-items:center;box-sizing:border-box}
+.cartFlight img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;background:transparent;filter:drop-shadow(0 5px 8px #08163535)}
 .bag{transform-origin:center;white-space:nowrap}.plus{flex:0 0 auto;min-width:44px;min-height:44px;touch-action:manipulation}
 .card,.card .row,.card .row>div{min-width:0}.card h3{overflow-wrap:anywhere}
 @media(max-width:700px){
