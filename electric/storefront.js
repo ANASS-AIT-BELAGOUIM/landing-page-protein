@@ -54,7 +54,7 @@ function change(i, n, source) {
   }
   if (n > 0) flyToCart(i, source);
   $("aside").innerHTML =
-    'Produit ajouté · <a href="#cart">Voir le panier ↗</a>';
+    'Produit ajouté · <a href="#cart">Voir le panier <svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></a>';
   $("aside").style.visibility = "visible";
   clearTimeout(timer);
   timer = setTimeout(() => ($("aside").style.visibility = "hidden"), 2800);
@@ -109,7 +109,7 @@ function home() {
  <div class="portrait"></div>
  <div class="intro"><div class="tag">Nutrition sportive au Maroc</div>
  <h1><span><strong>Plus</strong></span> <span><strong>fort<em>.</em></strong></span></h1>
- <div class="actions"><a class="cta" href="#shop">Voir la boutique <span>↗</span></a>
+ <div class="actions"><a class="cta" href="#shop">Voir la boutique <span><svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></span></a>
  <button class="filmLink" onclick="playFilm()"><span>▶</span> Voir le film</button></div></div>
  </section>
  <div class="rail"><div>${[0,1,2,3].map(n=>families.map(([cat])=>`<a ${n?'tabindex="-1" aria-hidden="true"':''} href="#shop/${encodeURIComponent(cat)}">${cat}</a>`).join('')).join('')}</div></div>
@@ -117,21 +117,21 @@ function home() {
  <div class="deck"><div class="tag">La collection</div>
  <h2>Un geste.<br><em>Chaque jour.</em></h2>
  <p>Une poudre fine, un peu d’eau, quelques secondes au shaker. Explorez trois façons de préparer votre boisson.</p>
- <a class="back" href="#selection">Découvrir les trois formules　↓</a></div>
+ <a class="back" href="#selection">Découvrir les trois formules　<svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16 M5 13l7 7 7-7"/></svg></a></div>
  <div class="frame"><div class="hands"></div></div></section>
  <section class="stage">${featured
    .map(
      (p, i) => `
  <article class="story"><div class="storyCopy"><div class="tag">${p.brand}</div>
  <h2>${p.title}</h2><div class="summaryText">${p.description.split(".")[0]}.</div>
- <p>${money(p.price)}</p><a class="cta" href="${link(p)}">Voir le produit <span>↗</span></a></div>${imageOf(p)}</article>`,
+ <p>${money(p.price)}</p><a class="cta" href="${link(p)}">Voir le produit <span><svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></span></a></div>${imageOf(p)}</article>`,
    )
    .join("")}
- <div class="controls"><button aria-label="Produit précédent" onclick="jump(-1)">←</button><div class="line"><div></div></div><span id="step">01 / 03</span><button aria-label="Produit suivant" onclick="jump(1)">→</button></div></section>
+ <div class="controls"><button aria-label="Produit précédent" onclick="jump(-1)"><svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M11 5l-7 7 7 7"/></svg></button><div class="line"><div></div></div><span id="step">01 / 03</span><button aria-label="Produit suivant" onclick="jump(1)"><svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16 M13 5l7 7-7 7"/></svg></button></div></section>
  <section class="immersive"><div class="wide"><div class="gym"></div><div class="veil"></div>
  <div class="cinema"><div class="tag">TR Natural</div><h2>Dans les coulisses<br><em>du rituel.</em></h2><button class="filmLink" onclick="playFilm()"><span>▷</span> Voir le film</button></div></div></section>
  <section class="families"><div class="tag">Le guide</div><h2>À chacun <em>sa formule.</em></h2>
- ${families.map(([cat, title, copy]) => `<a href="#shop/${encodeURIComponent(cat)}" class="family"><div><small>${title}</small><h3>${cat}</h3></div><p>${copy}</p><span>↗</span></a>`).join("")}</section>
+ ${families.map(([cat, title, copy]) => `<a href="#shop/${encodeURIComponent(cat)}" class="family"><div><small>${title}</small><h3>${cat}</h3></div><p>${copy}</p><span><svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></span></a>`).join("")}</section>
  <section class="triptych" aria-label="L’univers TR Natural"><div class="tile t1"></div><div class="tile t2"></div><div class="tile t3"></div></section>
  <section class="questions"><h2>Avant de<br><em>choisir.</em></h2><div>
  ${[
@@ -154,7 +154,7 @@ function home() {
  ]
    .map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)
    .join("")}</div></section>
- <section class="closing"><div class="ticker" aria-hidden="true">TR <i>Natural</i> · TR <i>Natural</i> · TR <i>Natural</i></div><h2>Toute la collection</h2><a class="cta" href="#shop">Voir les 24 produits <span>↗</span></a></section>
+ <section class="closing"><div class="ticker" aria-hidden="true">TR <i>Natural</i> · TR <i>Natural</i> · TR <i>Natural</i></div><h2>Toute la collection</h2><a class="cta" href="#shop">Voir les 24 produits <span><svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></span></a></section>
  <dialog><button class="exit" aria-label="Fermer le film" onclick="this.closest('dialog').close()">×</button><video playsinline muted controls preload="none" src="electric/film.mp4"></video></dialog>`;
   const dialog = $("dialog");
   dialog.onclose = () => {
@@ -382,7 +382,7 @@ function sourceView(p) {
   return (
     '<button class="refOpen" onclick="showReference()">Agrandir · ' +
     r.kind.toLowerCase() +
-    ' ↗</button><dialog class="refDialog"><form method="dialog"><button aria-label="Fermer" class="exit">×</button></form><img alt="' +
+    ' <svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></button><dialog class="refDialog"><form method="dialog"><button aria-label="Fermer" class="exit">×</button></form><img alt="' +
     r.kind +
     " — " +
     p.title +
@@ -392,7 +392,7 @@ function sourceView(p) {
     note +
     ' Le conditionnement peut varier. <a target="_blank" rel="noopener noreferrer" href="' +
     r.source +
-    '">Source ↗</a></div></dialog>'
+    '">Source <svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></a></div></dialog>'
   );
 }
 function showReference() {
@@ -404,7 +404,7 @@ function showReference() {
 }
 function detail(p) {
   main.innerHTML =
-    '<section class="page"><a class="back" href="#shop">← Boutique</a><div class="detail"><div class="photo">' +
+    '<section class="page"><a class="back" href="#shop"><svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M11 5l-7 7 7 7"/></svg> Boutique</a><div class="detail"><div class="photo">' +
     imageOf(p) +
     '</div><div><div class="tag">' +
     p.brand +
@@ -420,7 +420,7 @@ function detail(p) {
     money(p.price) +
     '</p><button class="cta buy" onclick="change(' +
     p.id +
-    ',1,this)">Ajouter au panier　＋</button><a class="back" href="#cart">Voir mon panier ↗</a></div></div></section>';
+    ',1,this)">Ajouter au panier　＋</button><a class="back" href="#cart">Voir mon panier <svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></a></div></div></section>';
 }
 function cart() {
   let items = products.filter((p) => basket[p.id]),
@@ -440,7 +440,7 @@ function cart() {
       "\nTotal hors livraison : " +
       money(total);
   main.innerHTML =
-    '<section class="page"><a class="back" href="#shop">← Continuer mes achats</a><h2>Mon <em>panier.</em></h2>' +
+    '<section class="page"><a class="back" href="#shop"><svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4 M11 5l-7 7 7 7"/></svg> Continuer mes achats</a><h2>Mon <em>panier.</em></h2>' +
     (items.length
       ? '<div class="cart"><div>' +
         items
@@ -473,8 +473,8 @@ function cart() {
         money(total) +
         '</strong><p>Livraison à confirmer avec la boutique.</p><a class="cta" target="_blank" rel="noopener" href="https://wa.me/212638676326?text=' +
         encodeURIComponent(msg) +
-        '">Commander sur WhatsApp ↗</a></div></div>'
-      : '<p>Votre panier est vide.</p><a class="cta" href="#shop">Explorer la boutique ↗</a>') +
+        '">Commander sur WhatsApp <svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></a></div></div>'
+      : '<p>Votre panier est vide.</p><a class="cta" href="#shop">Explorer la boutique <svg class="ui-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M7 7h10v10"/></svg></a>') +
     "</section>";
 }
 function head() {

@@ -17,3 +17,6 @@
 @media(max-width:360px){.shopControls{grid-template-columns:1fr}.categoryTabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.cartFlight{display:none}.categoryTabs button{transition:none}}
 
+
+/* Consistent vector arrow icons on all operating systems. */
+.ui-arrow{display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex-shrink:0;pointer-events:none}
