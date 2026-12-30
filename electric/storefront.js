@@ -169,14 +169,17 @@ function home() {
     opacity: 0,
     scrollTrigger: scroll(".hero", "top top", "bottom 28%"),
   });
-  gsap.from(".frame", {
-    clipPath: "inset(38% 18% 38% 18% round 0%)",
-    scrollTrigger: scroll(".opening", "top 95%", "center 55%"),
+  gsap.fromTo(".frame", {
+    clipPath: "polygon(4% 4%,96% 4%,96% 82%,82% 96%,4% 96%)"
+  }, {
+    clipPath: "polygon(0% 0%,100% 0%,100% 86%,86% 100%,0% 100%)",
+    ease: "none",
+    scrollTrigger: {trigger: ".frame", start: "top 98%", end: "top 58%", scrub: 0.25}
   });
   gsap.fromTo(
     ".hands",
     { yPercent: -7 },
-    { yPercent: 7, scrollTrigger: scroll(".opening") },
+    { yPercent: 7, scrollTrigger: scroll(".frame") },
   );
   gsap.from(".deck>*", {
     opacity: 0,
