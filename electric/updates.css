@@ -20,3 +20,16 @@
 
 /* Consistent vector arrow icons on all operating systems. */
 .ui-arrow{display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex-shrink:0;pointer-events:none}
+
+/* Device-independent vector icons, including pseudo-element controls. */
+.ui-icon{display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex-shrink:0;pointer-events:none}
+.filmLink .ui-icon{width:15px;height:15px;display:block;vertical-align:middle}
+.plus .ui-icon,.qty .ui-icon,.exit .ui-icon{width:18px;height:18px;display:block;margin:auto}
+.buy .ui-icon{width:17px;height:17px}
+summary:after,details[open] summary:after{content:"";width:19px;height:19px;flex:0 0 19px;background:currentColor;mask:linear-gradient(#000 0 0) center/100% 2px no-repeat,linear-gradient(#000 0 0) center/2px 100% no-repeat;-webkit-mask:linear-gradient(#000 0 0) center/100% 2px no-repeat,linear-gradient(#000 0 0) center/2px 100% no-repeat;color:var(--blue)}
+details[open] summary:after{mask:linear-gradient(#000 0 0) center/100% 2px no-repeat;-webkit-mask:linear-gradient(#000 0 0) center/100% 2px no-repeat}
+.model.ready:after{content:"360°";padding-inline-start:18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e573e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left center;background-size:14px 14px}
+.detail .model.ready:after{content:"Glisser pour tourner"}
+.model.frontOnly.ready:after{content:"3D"}
+.detail .model.frontOnly.ready:after{content:"Glisser pour incliner"}
+.story .model.ready:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4'/%3E%3C/svg%3E")}
